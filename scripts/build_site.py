@@ -96,7 +96,7 @@ leaves only <b>£3.48 profit per unit</b> after shipping, VAT, marketplace fee, 
 <li>Profit, margin, ROI and break-even price for up to 20 products, with VAT, duty, FX and fees for 12 UK/EU countries</li>
 <li>Order planner: compare supplier MOQ tiers, cash needed and months of stock</li>
 <li>UK &amp; EU cosmetics compliance checklist (Responsible Person, SCPN/CPNP, labelling)</li></ul>
-<a href="{ETSY}" rel="nofollow">Calculate my margins on Etsy ($24.99)</a><a class="alt" href="{GUMROAD}" rel="nofollow">Get it on Gumroad ($29)</a>
+<a href="{ETSY}" rel="nofollow">Get the planner on Etsy</a><a class="alt" href="{GUMROAD}" rel="nofollow">Get it on Gumroad</a>
 <div style="color:var(--muted);font-size:13px;margin-top:8px">Excel and Google Sheets. Instant download.</div></div>"""
 
 def chart(c):
