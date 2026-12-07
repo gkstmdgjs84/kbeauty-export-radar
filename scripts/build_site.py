@@ -85,10 +85,19 @@ def page(title, desc, body, path):
 Values in US dollars, not adjusted for inflation. Updated {updated}. Independent site, not affiliated with the Korea Customs Service.</footer></body></html>"""
 
 def cta(country=None):
-    who = f"selling Korean cosmetics in {EN.get(country, country)}" if country else "importing Korean cosmetics"
-    return f"""<div class="cta"><b>Planning to start {who}?</b><br>
-Work out landed cost, VAT, marketplace fees and break-even price before you order with the K-Beauty Import Profit Planner (Excel / Google Sheets, UK & EU edition).<br>
-<a href="{ETSY}" rel="nofollow">View on Etsy</a><a class="alt" href="{GUMROAD}" rel="nofollow">View on Gumroad</a></div>"""
+    name = EN.get(country, country) if country else None
+    hook = (f"Demand for K-beauty in {name} is clear. The real question: would <i>you</i> make money selling it?"
+            if name else "Demand is the easy part. The real question: would <i>you</i> make money selling it?")
+    return f"""<div class="cta"><b>{hook}</b>
+<p style="margin:10px 0 6px">Example: a Korean rice toner bought at <b>$4.20</b> and sold on Amazon UK for <b>£16.99</b>
+leaves only <b>£3.48 profit per unit</b> after shipping, VAT, marketplace fee, fulfilment and ads. Below <b>£11.90</b> you lose money.</p>
+<p style="margin:0 0 4px">The <b>K-Beauty Import Profit Planner</b> spreadsheet runs this for your own products:</p>
+<ul style="margin:4px 0 6px 18px;padding:0">
+<li>Profit, margin, ROI and break-even price for up to 20 products, with VAT, duty, FX and fees for 12 UK/EU countries</li>
+<li>Order planner: compare supplier MOQ tiers, cash needed and months of stock</li>
+<li>UK &amp; EU cosmetics compliance checklist (Responsible Person, SCPN/CPNP, labelling)</li></ul>
+<a href="{ETSY}" rel="nofollow">Calculate my margins on Etsy ($24.99)</a><a class="alt" href="{GUMROAD}" rel="nofollow">Get it on Gumroad ($29)</a>
+<div style="color:var(--muted);font-size:13px;margin-top:8px">Excel and Google Sheets. Instant download.</div></div>"""
 
 def chart(c):
     ys = sorted(mon[c])[-24:]
