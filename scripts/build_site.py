@@ -88,21 +88,27 @@ ETSY_BY = {"US": "https://www.etsy.com/listing/4635936478/k-beauty-import-profit
            "CA": "https://www.etsy.com/listing/4635935771/k-beauty-import-profit-calculator-canada",
            "AU": "https://www.etsy.com/listing/4635936251/k-beauty-import-profit-calculator"}
 
+EXAMPLES = {
+    "GB": '<p style="margin:10px 0 6px">Example: a Korean rice toner bought at <b>$4.20</b> and sold on Amazon UK for <b>£16.99</b> leaves only <b>£3.48 profit per unit</b> after shipping, VAT, marketplace fee, fulfilment and ads. Below <b>£11.90</b> you lose money.</p>',
+    "US": '<p style="margin:10px 0 6px">Example: a Korean rice toner bought at <b>$4.20</b> and sold on Amazon US for <b>$18.99</b> leaves <b>$5.40 profit per unit</b> after shipping, the tariff on Korean goods, marketplace fee, FBA and ads. Below <b>$12.63</b> you lose money.</p>',
+    "CA": '<p style="margin:10px 0 6px">Example: a Korean rice toner bought at <b>US$4.20</b> and sold on Amazon.ca for <b>C$25.99</b> leaves about <b>C$8 profit per unit</b> after shipping, exchange rate, marketplace fee, fulfilment and ads. Below <b>C$16.52</b> you lose money.</p>',
+    "AU": '<p style="margin:10px 0 6px">Example: a Korean rice toner bought at <b>US$4.20</b> and sold on Amazon AU for <b>A$27.99</b> leaves <b>A$6.20 profit per unit</b> after shipping, GST, marketplace fee, fulfilment and ads. Below <b>A$19.82</b> you lose money.</p>',
+}
+
 def cta(country=None):
     etsy = ETSY_BY.get(country, ETSY)
     name = EN.get(country, country) if country else None
     hook = (f"Demand for K-beauty in {name} is clear. The real question: would <i>you</i> make money selling it?"
             if name else "Demand is the easy part. The real question: would <i>you</i> make money selling it?")
     return f"""<div class="cta"><b>{hook}</b>
-<p style="margin:10px 0 6px">Example: a Korean rice toner bought at <b>$4.20</b> and sold on Amazon UK for <b>£16.99</b>
-leaves only <b>£3.48 profit per unit</b> after shipping, VAT, marketplace fee, fulfilment and ads. Below <b>£11.90</b> you lose money.</p>
+{EXAMPLES.get(country, EXAMPLES["GB"])}
 <p style="margin:0 0 4px">The <b>K-Beauty Import Profit Planner</b> spreadsheet runs this for your own products:</p>
 <ul style="margin:4px 0 6px 18px;padding:0">
-<li>Profit, margin, ROI and break-even price for up to 20 products, with VAT, duty, FX and fees for 12 UK/EU countries</li>
+<li>Profit, margin, ROI and break-even price for up to 20 products, with VAT, duty, FX and fees for your market</li>
 <li>Order planner: compare supplier MOQ tiers, cash needed and months of stock</li>
-<li>UK &amp; EU cosmetics compliance checklist (Responsible Person, SCPN/CPNP, labelling)</li></ul>
+<li>Cosmetics compliance checklist for your market, with official links</li></ul>
 <a href="{etsy}" rel="nofollow">Get the planner on Etsy</a><a class="alt" href="{GUMROAD}" rel="nofollow">Get it on Gumroad</a>
-<div style="color:var(--muted);font-size:13px;margin-top:8px">Excel and Google Sheets. Instant download.</div></div>"""
+<div style="color:var(--muted);font-size:13px;margin-top:8px">Editions for the US, Canada, Australia and UK &amp; EU. Excel and Google Sheets. Instant download.</div></div>"""
 
 def chart(c):
     ys = sorted(mon[c])[-24:]
