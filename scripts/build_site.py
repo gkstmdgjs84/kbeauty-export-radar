@@ -179,4 +179,7 @@ open(os.path.join(OUT, "sitemap.xml"), "w").write(
     "".join(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>" for u in urls) + "</urlset>")
 open(os.path.join(OUT, "robots.txt"), "w").write(f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
 open(os.path.join(OUT, ".nojekyll"), "w").write("")
+import shutil, glob
+for f in glob.glob(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "static", "*")):
+    shutil.copy(f, OUT)
 print("built", len(top) + 1, "pages; data through", last)
