@@ -84,7 +84,12 @@ def page(title, desc, body, path):
 <main class="wrap">{body}</main><footer class="wrap">Data: Korea Customs Service export statistics by item and country (HS 3303, 3304, 3305, 3307), through {months[lm-1]} {ly}.
 Values in US dollars, not adjusted for inflation. Updated {updated}. Independent site, not affiliated with the Korea Customs Service.</footer></body></html>"""
 
+ETSY_BY = {"US": "https://www.etsy.com/listing/4635936478/k-beauty-import-profit-calculator-us",
+           "CA": "https://www.etsy.com/listing/4635935771/k-beauty-import-profit-calculator-canada",
+           "AU": "https://www.etsy.com/listing/4635936251/k-beauty-import-profit-calculator"}
+
 def cta(country=None):
+    etsy = ETSY_BY.get(country, ETSY)
     name = EN.get(country, country) if country else None
     hook = (f"Demand for K-beauty in {name} is clear. The real question: would <i>you</i> make money selling it?"
             if name else "Demand is the easy part. The real question: would <i>you</i> make money selling it?")
@@ -96,7 +101,7 @@ leaves only <b>£3.48 profit per unit</b> after shipping, VAT, marketplace fee, 
 <li>Profit, margin, ROI and break-even price for up to 20 products, with VAT, duty, FX and fees for 12 UK/EU countries</li>
 <li>Order planner: compare supplier MOQ tiers, cash needed and months of stock</li>
 <li>UK &amp; EU cosmetics compliance checklist (Responsible Person, SCPN/CPNP, labelling)</li></ul>
-<a href="{ETSY}" rel="nofollow">Get the planner on Etsy</a><a class="alt" href="{GUMROAD}" rel="nofollow">Get it on Gumroad</a>
+<a href="{etsy}" rel="nofollow">Get the planner on Etsy</a><a class="alt" href="{GUMROAD}" rel="nofollow">Get it on Gumroad</a>
 <div style="color:var(--muted);font-size:13px;margin-top:8px">Excel and Google Sheets. Instant download.</div></div>"""
 
 def chart(c):
@@ -140,7 +145,7 @@ for c in top:
 <div class="kpi"><b>#{rank}</b><span>market for K-beauty exports</span></div><div class="kpi"><b>{M(full(c, ly-1))}</b><span>full year {ly-1}</span></div></div>
 <h2>Monthly exports, last 24 months</h2>{chart(c)}
 <h2>By category</h2><table><tr><th>Category</th><th>{prevp}</th><th>{period}</th><th>Growth</th><th>Share</th></tr>{trs}</table>
-{cta(c) if c in UKEU else cta()}
+{cta(c) if c in UKEU or c in ETSY_BY else cta()}
 <p><a href="{BASE}/">← All markets</a></p>"""
     open(os.path.join(OUT, slug(c)), "w").write(page(
         f"Korean Cosmetics Exports to {name} {ly} — K-Beauty Trade Data",
