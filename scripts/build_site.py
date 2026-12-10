@@ -95,8 +95,14 @@ EXAMPLES = {
     "AU": '<p style="margin:10px 0 6px">Example: a Korean rice toner bought at <b>US$4.20</b> and sold on Amazon AU for <b>A$27.99</b> leaves <b>A$6.20 profit per unit</b> after shipping, GST, marketplace fee, fulfilment and ads. Below <b>A$19.82</b> you lose money.</p>',
 }
 
+GUM_BY = {"US": "https://gkstmdgjs.gumroad.com/l/lfwgyl",
+          "CA": "https://gkstmdgjs.gumroad.com/l/jswzw",
+          "AU": "https://gkstmdgjs.gumroad.com/l/phuftt"}
+GUM_BUNDLE = "https://gkstmdgjs.gumroad.com/l/upnnn"
+
 def cta(country=None):
     etsy = ETSY_BY.get(country, ETSY)
+    gum = GUM_BY.get(country, GUMROAD if country else GUM_BUNDLE)
     name = EN.get(country, country) if country else None
     hook = (f"Demand for K-beauty in {name} is clear. The real question: would <i>you</i> make money selling it?"
             if name else "Demand is the easy part. The real question: would <i>you</i> make money selling it?")
@@ -107,7 +113,7 @@ def cta(country=None):
 <li>Profit, margin, ROI and break-even price for up to 20 products, with VAT, duty, FX and fees for your market</li>
 <li>Order planner: compare supplier MOQ tiers, cash needed and months of stock</li>
 <li>Cosmetics compliance checklist for your market, with official links</li></ul>
-<a href="{etsy}" rel="nofollow">Get the planner on Etsy</a><a class="alt" href="{GUMROAD}" rel="nofollow">Get it on Gumroad</a>
+<a href="{etsy}" rel="nofollow">Get the planner on Etsy</a><a class="alt" href="{gum}" rel="nofollow">Get it on Gumroad</a>
 <div style="color:var(--muted);font-size:13px;margin-top:8px">Editions for the US, Canada, Australia and UK &amp; EU. Excel and Google Sheets. Instant download.</div></div>"""
 
 def chart(c):
