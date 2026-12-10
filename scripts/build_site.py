@@ -69,6 +69,13 @@ td a{color:var(--accent);text-decoration:none}.up{color:var(--up)}.down{color:va
 .cta{background:#fff;border:1px solid var(--line);border-left:4px solid var(--rose);border-radius:10px;padding:16px 18px;margin:28px 0}
 .cta a{display:inline-block;margin:8px 10px 0 0;padding:8px 14px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:14px}
 .cta a.alt{background:#fff;color:var(--accent);border:1px solid var(--accent)}svg{width:100%;height:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+.tool{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:18px 0}
+.tool .row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid #f2f4f7}
+.tool label{font-size:14px}.tool input,.tool select{width:150px;padding:6px 8px;border:1px solid var(--line);border-radius:6px;font-size:14px;background:#fffbea}
+.tool .out{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}.tool .out div{background:var(--bg);border-radius:8px;padding:10px}
+.tool .out span{display:block;font-size:12px;color:var(--muted)}.tool .out b{font-size:22px}.small{font-size:12.5px;color:var(--muted)}
+.ft input{width:90px}.ft td,.ft th{text-align:left}pre.tpl{white-space:pre-wrap;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;font:14px/1.5 inherit}
+.guides a{display:block;padding:8px 0;color:var(--accent);text-decoration:none;border-bottom:1px solid var(--line)}
 footer{color:var(--muted);font-size:13px;margin:40px 0 30px;border-top:1px solid var(--line);padding-top:14px}
 """
 
@@ -101,7 +108,7 @@ GUM_BY = {"US": "https://gkstmdgjs.gumroad.com/l/lfwgyl",
 GUM_BUNDLE = "https://gkstmdgjs.gumroad.com/l/upnnn"
 
 def cta(country=None):
-    etsy = ETSY_BY.get(country, ETSY)
+    etsy = ETSY_BY.get(country, ETSY if country else "https://www.etsy.com/listing/4636625047/k-beauty-import-profit-calculator-bundle")
     gum = GUM_BY.get(country, GUMROAD if country else GUM_BUNDLE)
     name = EN.get(country, country) if country else None
     hook = (f"Demand for K-beauty in {name} is clear. The real question: would <i>you</i> make money selling it?"
@@ -134,6 +141,20 @@ def chart(c):
                    f'<text x="{pl-8}" y="{H-pb-(H-pb-pt)*f+4:.1f}" font-size="12" text-anchor="end" fill="#667085">{M(mx*f)}</text>' for f in (0.5, 1.0))
     return f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="Monthly exports to {EN.get(c,c)}">{grid}{"".join(bars)}{"".join(labels)}</svg>'
 
+PRODUCTS = {
+    "margin": ("Beauty Seller Marketplace Fee & Margin Calculator", "Compare profit per product on Amazon, TikTok Shop, Etsy, Shopify and wholesale for up to 30 products, with a price finder for your target margin.",
+               "https://www.etsy.com/listing/4636752475/amazon-tiktok-shop-etsy-fee-margin", "https://gkstmdgjs.gumroad.com/l/atzyvr"),
+    "kit": ("Korean Supplier Outreach Kit", "7 bilingual English + Korean email templates (quote, samples, documents, negotiation, order, follow-up), a supplier comparison sheet and a document checklist.",
+            "https://www.etsy.com/listing/4636627264/korean-supplier-email-templates-k-beauty", "https://gkstmdgjs.gumroad.com/l/xiyymx"),
+    "tracker": ("Inventory & Expiry Tracker for Skincare Sellers", "Batch and lot tracking, expiry and PAO flags, reorder points and stock value in one spreadsheet.",
+                "https://www.etsy.com/listing/4636625935/inventory-and-expiry-tracker-for", "https://gkstmdgjs.gumroad.com/l/wwqyk"),
+}
+def product_cta(key):
+    name, blurb, etsy, gum = PRODUCTS[key]
+    return f"""<div class="cta"><b>{name}</b><p style="margin:8px 0 4px">{blurb}</p>
+<a href="{etsy}" rel="nofollow">Get it on Etsy</a><a class="alt" href="{gum}" rel="nofollow">Get it on Gumroad</a>
+<div style="color:var(--muted);font-size:13px;margin-top:8px">Excel and Google Sheets. Instant download.</div></div>"""
+
 os.makedirs(OUT, exist_ok=True)
 slug = lambda c: EN.get(c, c).lower().replace(" ", "-") + ".html"
 
@@ -164,6 +185,17 @@ for c in top:
         f"South Korea exported {M(cur)} of cosmetics to {name} in {period} ({P(gr)} year on year). Monthly data and category breakdown from Korea Customs Service.",
         body, slug(c)))
 
+# guides & tools
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from guides import GUIDES
+for gd in GUIDES:
+    k = gd["cta"]
+    c_html = product_cta(k) if k in PRODUCTS else cta({"planner": None, "US": "US", "UK": "GB", "CA": "CA", "AU": "AU"}[k])
+    body_g = f'<h1>{gd["h1"]}</h1><p class="lead">{gd["lead"]}</p>{gd["body"]}{c_html}<p><a href="{BASE}/">← K-Beauty Export Radar</a></p>'
+    open(os.path.join(OUT, gd["slug"]), "w").write(page(gd["title"], gd["desc"], body_g, gd["slug"]))
+guides_html = '<h2>Free tools & guides for K-beauty sellers</h2><div class="guides">' + "".join(
+    f'<a href="{gd["slug"]}">{gd["h1"]}</a>' for gd in GUIDES) + "</div>"
+
 # index
 rows_html = "".join(
     f"<tr><td>{i+1}</td><td><a href='{slug(c)}'>{EN.get(c,c)}</a></td><td>{M(ytd(c, ly-1))}</td><td>{M(ytd(c, ly))}</td>"
@@ -180,6 +212,7 @@ body = f"""<h1>Where Korean cosmetics are selling: {period}</h1>
 <p class="lead">South Korea exported {M(tot_cur)} of cosmetics to the {len(countries)} markets tracked here in {period}, {P(gt)} on {prevp}. Updated monthly from Korea Customs Service data.</p>
 <div class="kpis"><div class="kpi"><b>{M(tot_cur)}</b><span>{period}, {len(countries)} markets</span></div><div class="kpi"><b class="{cls(gt)}">{P(gt)}</b><span>vs {prevp}</span></div>
 <div class="kpi"><b>{EN.get(fast[0],fast[0])}</b><span>fastest growth ({P(g(ytd(fast[0],ly),ytd(fast[0],ly-1)))})</span></div></div>
+{guides_html}
 <h2>Fastest-growing markets</h2><p class="lead">Markets with at least $10M of exports this year.</p>
 <table><tr><th>Market</th><th>{period}</th><th>Growth</th></tr>{fast_html}</table>
 <h2>Top 30 markets</h2><table><tr><th>#</th><th>Market</th><th>{prevp}</th><th>{period}</th><th>Growth</th></tr>{rows_html}</table>
@@ -190,7 +223,7 @@ open(os.path.join(OUT, "index.html"), "w").write(page(
     f"Korean cosmetics exports by country and category, {period}: {M(tot_cur)} ({P(gt)}). Monthly data from Korea Customs Service.",
     body, "index.html"))
 
-urls = [f"{BASE}/"] + [f"{BASE}/{slug(c)}" for c in top]
+urls = [f"{BASE}/"] + [f"{BASE}/{gd['slug']}" for gd in GUIDES] + [f"{BASE}/{slug(c)}" for c in top]
 open(os.path.join(OUT, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
     "".join(f"<url><loc>{u}</loc><lastmod>{updated}</lastmod></url>" for u in urls) + "</urlset>")
